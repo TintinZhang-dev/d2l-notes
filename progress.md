@@ -50,6 +50,7 @@ Self-studying *Dive into Deep Learning* (d2l.ai), PyTorch edition.
 | 2026-11-14 | 6.3 Padding and stride | [`Conv2d(in, out, ...)` and weight shape](notes/2026-11-14-conv2d-channels.md) |
 | 2026-11-14 | 6.4 Multiple channels | [`zip` in `corr2d_multi_in`](notes/2026-11-14-zip.md) |
 | 2026-12-06 | PyTorch ↔ NumPy | [`x.numpy()`: tensor to array, shared memory](notes/2026-12-06-tensor-numpy.md) |
+| 2026-12-06 | Tooling (not in the book) | [`use_svg_display()`: switch inline figures to SVG](notes/2026-12-06-use-svg-display.md) |
 
 ## Where I stopped
 
