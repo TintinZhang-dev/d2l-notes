@@ -90,6 +90,32 @@ print(d2l.torch is __import__("torch"))  # True
 
 无。
 
+## 追问：d2l 里的 torch 和 import torch 是同一个吗？
+
+模块不是同一个。里面装的是同一个。
+
+- `torch.__file__` → `.../site-packages/torch/__init__.py`
+- `d2l.__file__` → `.../site-packages/d2l/torch.py`
+
+两个文件，两个模块。
+
+但 `d2l/torch.py` 开头写了 `import torch`。
+
+所以：
+
+```python
+from d2l import torch as d2l
+d2l.torch is torch   # True
+```
+
+打个比方：`d2l/torch.py` 是一个也叫「torch」的箱子。
+
+箱子里放着真正的 PyTorch，外加作者写的辅助函数。
+
+`from d2l import torch as d2l` 拿的是这个箱子。
+
+`import torch` 拿的是箱子里的 PyTorch 本体。
+
 ## 追问：这行到底有什么用？
 
 它把 d2l 包里的助手函数绑到短名字 `d2l`。
