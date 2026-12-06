@@ -89,3 +89,23 @@ print(d2l.torch is __import__("torch"))  # True
 ## 还没解决的
 
 无。
+
+## 追问：这行到底有什么用？
+
+它把 d2l 包里的助手函数绑到短名字 `d2l`。
+
+之后书里所有 `d2l.xxx` 都从这里来。
+
+常用的：
+
+- `d2l.plt`：matplotlib 的 pyplot
+- `d2l.synthetic_data`、`d2l.load_array`：造数据、装数据
+- `d2l.Timer`、`d2l.Accumulator`：计时、累加
+- `d2l.train_ch3`：训练循环
+- `d2l.load_data_fashion_mnist`：下载数据集
+- `d2l.try_gpu`：挑 GPU
+
+它不替代 `import torch`。torch 还是要单独导入。
+
+`as d2l` 是为了让书里能写 `d2l.xxx`。不写就是 `torch.xxx`，和 PyTorch 撞名。
+
