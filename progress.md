@@ -49,6 +49,7 @@ Self-studying *Dive into Deep Learning* (d2l.ai), PyTorch edition.
 | 2026-11-14 | 6.2.1 Cross-correlation | [Output shape: H - h + 1](notes/2026-11-14-corr2d-shape.md) |
 | 2026-11-14 | 6.3 Padding and stride | [`Conv2d(in, out, ...)` and weight shape](notes/2026-11-14-conv2d-channels.md) |
 | 2026-11-14 | 6.4 Multiple channels | [`zip` in `corr2d_multi_in`](notes/2026-11-14-zip.md) |
+| 2026-12-06 | PyTorch ↔ NumPy | [`x.numpy()`: tensor to array, shared memory](notes/2026-12-06-tensor-numpy.md) |
 
 ## Where I stopped
 
