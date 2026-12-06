@@ -35,3 +35,18 @@ print(a.shape)  # (3,)
 a[0] = 99.
 print(x)        # tensor([99.,  2.,  3.])
 ```
+
+## 追问：为什么 `d2l.plt.plot(x.numpy())` 要转？
+
+`d2l.plt` 就是 `matplotlib.pyplot`。
+
+它画图吃的是 NumPy 数组，不认 PyTorch 张量。
+
+所以先 `.numpy()` 翻译过去。
+
+只给一组数时，plot 把它们当 y 值，x 轴自动用 0、1、2……
+
+二维数组时，每一列画一条线。
+
+新版 matplotlib 有时能直接吃张量，但书上这样写更稳。
+
