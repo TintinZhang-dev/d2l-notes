@@ -132,6 +132,36 @@ batch  每轮步数  总步数    loss    train   test
 
 真正的账是墙钟时间。
 
+### 他自己的 batch 1024，10 轮，lr 0.1
+
+```
+epoch 2,  loss 0.736, train 0.768, test 0.742
+epoch 3,  loss 0.660, train 0.791, test 0.785
+epoch 4,  loss 0.617, train 0.802, test 0.793
+epoch 5,  loss 0.589, train 0.811, test 0.801
+epoch 6,  loss 0.569, train 0.816, test 0.805
+epoch 7,  loss 0.554, train 0.820, test 0.810
+epoch 8,  loss 0.542, train 0.824, test 0.809
+epoch 9,  loss 0.531, train 0.827, test 0.815
+epoch 10, loss 0.523, train 0.828, test 0.818
+```
+
+五组齐了：
+
+```
+batch  每轮步数  总步数   loss    train   test
+32     1875      18750    0.422   0.855   0.838
+128    469       4690     0.427   0.853   0.834
+256    234       2340     0.447   0.848   0.809
+512    117       1170     0.479   0.839   0.823
+1024   58        585      0.523   0.828   0.818
+```
+
+585 步只有 128 的八分之一，loss 差 0.1。
+步数这条线还是直的。
+
+1024 的 test acc 0.818 不算低，说明训练后期 acc 对步数不敏感，loss 才敏感。
+
 ## 脚本
 
 `code/Cha3/hparams.py`，在 Windows + RTX 5060 Ti 上跑，约 147 秒。
