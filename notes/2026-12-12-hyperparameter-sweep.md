@@ -48,6 +48,26 @@ def run(lr, batch_size):
 60k 数据，batch 32 一轮 1875 步，batch 512 只有 117 步。
 按 epoch 比不公平，按步数比才公平。
 
+### 他自己跑的 batch 128，10 轮，lr 0.1
+
+```
+epoch 2,  loss 0.521, train 0.825, test 0.812
+epoch 3,  loss 0.486, train 0.836, test 0.827
+epoch 4,  loss 0.468, train 0.840, test 0.830
+epoch 5,  loss 0.456, train 0.844, test 0.831
+epoch 6,  loss 0.447, train 0.848, test 0.832
+epoch 7,  loss 0.441, train 0.849, test 0.830
+epoch 8,  loss 0.435, train 0.851, test 0.838
+epoch 9,  loss 0.431, train 0.853, test 0.838
+epoch 10, loss 0.427, train 0.853, test 0.834
+```
+
+对比 batch 256 跑 10 轮：loss 0.447，train 0.848，test 0.809。
+128 略好。
+原因还是步数：469 步对 234 步，一轮干了双倍的活。
+
+曲线已经平了，0.43 上下就是这批数据的噪声底。
+
 ## 脚本
 
 `code/Cha3/hparams.py`，在 Windows + RTX 5060 Ti 上跑，约 147 秒。
