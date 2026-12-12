@@ -59,30 +59,34 @@ Self-studying *Dive into Deep Learning* (d2l.ai), PyTorch edition.
 
 ## Where I stopped
 
-**2026-10-07 — finished 3.2, linear regression from scratch.**
+**2026-12-12 — 3.6 softmax 从零实现跑通，超参数对比做完。**
 
-I wrote the whole pipeline by hand: data generation, data iterator, model, loss, mini-batch SGD, training loop. The loop itself now runs:
+- 环境：Windows + RTX 5060 Ti，torch 2.11.0+cu128
+- 3.6 十轮，batch 128：loss 0.427，train 0.853，test 0.834
+- lr：0.1 最好，0.001 太慢，0.5 冲高
+- batch：32 / 128 / 256 / 512 / 1024，loss 跟总步数同向
+- 两次踩坑：pip 的 d2l 没有 train_ch3；Windows 的 DataLoader 要 main 保护
+- 主笔记：`notes/2026-12-12-hyperparameter-sweep.md`
 
-```python
-l = loss(net(X, w, b), y)
-l.sum().backward()
-sgd([w, b], lr, batch_size)
-```
+## 今日归档（2026-12-12）
+
+- 3.3 练习 1 追问：改 sgd 与乘 lr 等价
+- 3.3 练习 2：Huber 实跑，干净数据无差别，离群点差 10 倍
+- 3.6 跑通：train_ch3 自己补，DataLoader 加 main 保护
+- 模型搬到 GPU：利用率低是模型太小
+- 超参数：lr 四档 + batch 五档，图在 workspace 的 `media/d2l-hparams-2026-12-12.png`
 
 ## Next
 
-**Do the 3.2 exercises.**
-
-- First choice: next weekend (10/10–10/11)
-- Might only have one day, so it may not fit -> fallback: 10/17–10/18
+待定。按你的节奏来，不替你排。
 
 ## Todo
 
-- [x] 3.2 exercises（第 1–5 题已过；第 6 题是 lr 对比实验，等电脑到了再跑）
-- [ ] 3.3 exercise 2（Huber 损失替换 + 框架损失/初始化调研）
-- [ ] 3.4 练习三题（指数族/编码/真实 softmax）——现在看不懂，等补完概率与信息论再回
-- [ ] 3.3 Concise implementation (swap `net` / `loss` for framework objects; the training loop barely changes)
-- [ ] Run the setup script on the new machine (after the November build)
+- [x] 3.2 exercises（含第 6 题 lr/batch 对比，2026-12-12 补跑）
+- [x] 3.3 Concise implementation（2026-12-12 用它跑了 MSE / Huber）
+- [x] 新机器环境（torch 2.11.0+cu128，RTX 5060 Ti）
+- [ ] 3.3 exercise 2 后半（框架损失 / 初始化调研；Huber 部分已完成）
+- [ ] 3.4 练习三题（指数族 / 编码 / 真实 softmax）——等补概率与信息论
 
 ## Conventions
 
