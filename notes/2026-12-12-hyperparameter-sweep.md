@@ -68,6 +68,32 @@ epoch 10, loss 0.427, train 0.853, test 0.834
 
 曲线已经平了，0.43 上下就是这批数据的噪声底。
 
+### 他自己的 batch 512，10 轮，lr 0.1
+
+```
+epoch 2,  loss 0.641, train 0.794, test 0.795
+epoch 3,  loss 0.581, train 0.812, test 0.796
+epoch 4,  loss 0.550, train 0.821, test 0.812
+epoch 5,  loss 0.529, train 0.826, test 0.814
+epoch 6,  loss 0.514, train 0.830, test 0.815
+epoch 7,  loss 0.502, train 0.832, test 0.822
+epoch 8,  loss 0.493, train 0.835, test 0.821
+epoch 9,  loss 0.485, train 0.839, test 0.824
+epoch 10, loss 0.479, train 0.839, test 0.823
+```
+
+三组十轮放在一起：
+
+```
+batch  每轮步数   loss    train   test
+128    469        0.427   0.853   0.834
+256    234        0.447   0.848   0.809
+512    117        0.479   0.839   0.823
+```
+
+步数越少，同样轮数下越差。
+512 总共 1170 步，128 有 4690 步。
+
 ## 脚本
 
 `code/Cha3/hparams.py`，在 Windows + RTX 5060 Ti 上跑，约 147 秒。
