@@ -94,6 +94,44 @@ batch  每轮步数   loss    train   test
 步数越少，同样轮数下越差。
 512 总共 1170 步，128 有 4690 步。
 
+### 他自己的 batch 32，10 轮，lr 0.1
+
+```
+epoch 1,  loss 0.592, train 0.799, test 0.825
+epoch 2,  loss 0.486, train 0.834, test 0.800
+epoch 3,  loss 0.465, train 0.841, test 0.839
+epoch 4,  loss 0.452, train 0.844, test 0.832
+epoch 5,  loss 0.446, train 0.848, test 0.840
+epoch 6,  loss 0.439, train 0.849, test 0.835
+epoch 7,  loss 0.433, train 0.851, test 0.841
+epoch 8,  loss 0.431, train 0.850, test 0.844
+epoch 9,  loss 0.428, train 0.852, test 0.841
+epoch 10, loss 0.422, train 0.855, test 0.838
+```
+
+四组：
+
+```
+batch  每轮步数  总步数    loss    train   test
+32     1875      18750    0.422   0.855   0.838
+128    469       4690     0.427   0.853   0.834
+256    234       2340     0.447   0.848   0.809
+512    117       1170     0.479   0.839   0.823
+```
+
+32 和 128 只差 0.005，收益递减。
+
+反过来按步数看：512 走 1170 步就到 0.479。
+32 走到 1170 步时才 0.59 左右。
+同一步数下，大 batch 的一步信息更多。
+
+两种说法都对：
+
+- 固定轮数：小 batch 赢，步子多
+- 固定步数：大 batch 赢，梯度噪声小
+
+真正的账是墙钟时间。
+
 ## 脚本
 
 `code/Cha3/hparams.py`，在 Windows + RTX 5060 Ti 上跑，约 147 秒。
