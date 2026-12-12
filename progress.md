@@ -53,6 +53,7 @@ Self-studying *Dive into Deep Learning* (d2l.ai), PyTorch edition.
 | 2026-12-06 | Tooling (not in the book) | [`use_svg_display()`: switch inline figures to SVG](notes/2026-12-06-use-svg-display.md) |
 | 2026-12-09 | 4.10 实战Kaggle比赛：预测房价 | [Kaggle 房价数据：`data/` 加 Path](notes/2026-12-09-kaggle-house-price-data.md) |
 | 2026-12-12 | 3.6 训练函数 | [`d2l.train_ch3` 不在 pip 包里](notes/2026-12-12-d2l-train-ch3.md) |
+| 2026-12-12 | 3.6 运行 | [Windows 上 DataLoader 的 main 保护](notes/2026-12-12-windows-dataloader-guard.md) |
 
 ## Where I stopped
 
