@@ -55,6 +55,7 @@ Self-studying *Dive into Deep Learning* (d2l.ai), PyTorch edition.
 | 2026-12-12 | 3.6 训练函数 | [`d2l.train_ch3` 不在 pip 包里](notes/2026-12-12-d2l-train-ch3.md) |
 | 2026-12-12 | 3.6 运行 | [Windows 上 DataLoader 的 main 保护](notes/2026-12-12-windows-dataloader-guard.md) |
 | 2026-12-12 | 5.6（提前用） | [第三章就把模型放到 GPU](notes/2026-12-12-gpu-in-ch3.md) |
+| 2026-12-12 | 3.6 超参数 | [lr 和 batch 的对比（3 轮）](notes/2026-12-12-hyperparameter-sweep.md) |
 
 ## Where I stopped
 
